@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>ALAIN | Creative Developer</title>
+<meta name="description" content="Alain Baraka — Creative Developer, UI Designer & Brand Builder based in Kigali.">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="shortcut icon" href="favicon.svg">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Loading Screen -->
+<div id="loader">
+  <div class="loader-content">
+    <div class="loader-logo">
+      <span class="loader-letter" style="--i:0">A</span>
+      <span class="loader-letter" style="--i:1">L</span>
+      <span class="loader-letter" style="--i:2">A</span>
+      <span class="loader-letter" style="--i:3">I</span>
+      <span class="loader-letter" style="--i:4">N</span>
+    </div>
+    <div class="loader-bar-wrap">
+      <div class="loader-bar" id="loader-bar"></div>
+    </div>
+    <div class="loader-tagline">Creative Developer</div>
+  </div>
+</div>
+
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+
+<div class="orb orb1"></div>
+<div class="orb orb2"></div>
+<div class="orb orb3"></div>
+
+<header id="header">
+  <div class="navbar">
+    <a href="#home" class="logo">ALAIN</a>
+    <nav>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#about">About</a>
+      <a href="#blog">Blog</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="theme-toggle" id="theme-toggle" aria-label="Toggle theme">
+        <i class="fa-solid fa-moon"></i>
+        <i class="fa-solid fa-sun"></i>
+      </button>
+      <a href="#contact" class="btn btn-outline desktop-only">Hire me →</a>
+    </div>
+    <button class="hamburger mobile-only" id="hamburger" aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<!-- Mobile Menu Overlay -->
+<div class="mobile-menu" id="mobile-menu">
+  <button class="mobile-menu-close" id="mobile-menu-close" aria-label="Close menu">
+    <i class="fa-solid fa-xmark"></i>
+  </button>
+  <nav class="mobile-nav">
+    <a href="#projects" class="mobile-nav-link">Projects</a>
+    <a href="#skills" class="mobile-nav-link">Skills</a>
+    <a href="#about" class="mobile-nav-link">About</a>
+    <a href="#blog" class="mobile-nav-link">Blog</a>
+    <a href="#contact" class="mobile-nav-link">Contact</a>
+  </nav>
+  <div class="mobile-nav-actions">
+    <button class="theme-toggle mobile-theme-toggle" id="mobile-theme-toggle" aria-label="Toggle theme">
+      <i class="fa-solid fa-moon"></i>
+      <i class="fa-solid fa-sun"></i>
+    </button>
+  </div>
+  <a href="#contact" class="btn btn-primary mobile-hire">Hire me →</a>
+</div>
+<div class="mobile-menu-backdrop" id="mobile-menu-backdrop"></div>
+
+<section class="hero" id="home">
+  <div class="hero-content">
+    <div class="eyebrow reveal"><span class="eyebrow-dot"></span> Available for work</div>
+    <h1 class="reveal reveal-delay-1">
+      <span class="typed-wrapper"><span id="typed"></span></span><br>
+      <span class="gradient-text">digital experiences</span><br>
+      people remember.
+    </h1>
+    <p class="hero-desc reveal reveal-delay-2">
+      I design and develop premium websites, interfaces, and digital brands with obsessive attention to detail — combining storytelling, motion, and engineering.
+    </p>
+    <div class="hero-btns reveal reveal-delay-3">
+      <a href="#projects" class="btn btn-primary">View work →</a>
+      <a href="#contact" class="btn btn-outline">Let's talk</a>
+    </div>
+    <div class="stats reveal reveal-delay-4">
+      <div class="stat"><div class="stat-num">80+</div><div class="stat-label">Projects</div></div>
+      <div class="stat-sep"></div>
+      <div class="stat"><div class="stat-num">12+</div><div class="stat-label">Countries</div></div>
+      <div class="stat-sep"></div>
+      <div class="stat"><div class="stat-num">4.9★</div><div class="stat-label">Rating</div></div>
+    </div>
+  </div>
+  <div class="avatar-zone reveal">
+    <div class="avatar-ring">
+      <div class="avatar-placeholder">
+        <img src="in.png" alt="Alain Baraka">
+        <div class="avatar-overlay"></div>
+        <div class="avatar-text">
+          <div class="avatar-initials">ALAIN</div>
+          <div class="avatar-tag">Creative Developer</div>
+        </div>
+      </div>
+    </div>
+    <div class="float-badge tl"><i class="fa-solid fa-pen-nib"></i> UI/UX Design</div>
+    <div class="float-badge br"><i class="fa-solid fa-bolt"></i> 80+ Projects</div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section id="projects">
+  <div class="section-intro reveal">
+    <div class="section-label">Featured Work</div>
+    <div class="section-head">Projects that <span class="gradient-text">make impact</span></div>
+    <div class="section-sub">Carefully crafted digital experiences that combine beautiful design with measurable business results.</div>
+  </div>
+  <div class="projects-grid">
+    <div class="project-card reveal reveal-delay-1">
+      <div class="project-num">01</div>
+      <h3>Luxury Fashion Rebrand</h3>
+      <p>A visually immersive fashion platform with premium animations, elegant typography, and high-converting product sections.</p>
+      <div class="project-tags"><span class="tag-pill">Next.js</span><span class="tag-pill">Framer Motion</span><span class="tag-pill">UI Design</span></div>
+      <a href="fashion_rebrand.html" class="project-link">View case study <i class="fa-solid fa-arrow-right"></i></a>
+    </div>
+    <div class="project-card reveal reveal-delay-2">
+      <div class="project-num">02</div>
+      <h3>SaaS Product Experience</h3>
+      <p>Designed a futuristic software landing page focused on product storytelling, user trust, and conversion optimization.</p>
+      <div class="project-tags"><span class="tag-pill">React</span><span class="tag-pill">Tailwind</span><span class="tag-pill">Branding</span></div>
+      <a href="saas_product.html" class="project-link">View case study <i class="fa-solid fa-arrow-right"></i></a>
+    </div>
+    <div class="project-card reveal reveal-delay-3">
+      <div class="project-num">03</div>
+      <h3>Creator Monetization Platform</h3>
+      <p>A social-focused digital ecosystem with smooth UX, interactive components, and strong brand identity from ground up.</p>
+      <div class="project-tags"><span class="tag-pill">Full Stack</span><span class="tag-pill">Motion Design</span><span class="tag-pill">Strategy</span></div>
+      <a href="creator_platform.html" class="project-link">View case study <i class="fa-solid fa-arrow-right"></i></a>
+    </div>
+  </div>
+
+  <div class="case-study-highlight reveal reveal-delay-4">
+    <div class="case-study-highlight-copy">
+      <span class="section-label">Deep dive</span>
+      <h3>Explore the full Luxury Fashion Rebrand case study</h3>
+      <p>Follow the full process from discovery and strategy to design execution, technical implementation, and business results.</p>
+    </div>
+    <a href="fashion_rebrand.html" class="btn btn-primary">Read full case study →</a>
+  </div>
+
+  <div class="case-study-highlight reveal reveal-delay-4">
+    <div class="case-study-highlight-copy">
+      <span class="section-label">Deep dive</span>
+      <h3>Explore the full SaaS product case study</h3>
+      <p>Designed a futuristic software landing page focused on product storytelling, user trust, and conversion optimization.</p>
+    </div>
+    <a href="saas_product.html" class="btn btn-primary">Read full case study →</a>
+  </div>
+
+  <div class="case-study-highlight reveal reveal-delay-4">
+    <div class="case-study-highlight-copy">
+      <span class="section-label">Creator Monetization Platform</span>
+      <h3>Creator Monetization Interactive</h3>
+   <p>A social-focused digital ecosystem with smooth UX, interactive components, and strong brand identity from ground up.</p>
+    </div>
+    <a href="creator_platform.html" class="btn btn-primary">Read full case study →</a>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section id="skills">
+  <div class="section-intro reveal">
+    <div class="section-label">Expertise</div>
+    <div class="section-head">What I bring <span class="gradient-text">to the table</span></div>
+  </div>
+  <div class="skills-grid" id="skills-grid">
+    <div class="skill-item reveal">
+      <div class="skill-header"><span class="skill-name"><i class="fa-solid fa-code"></i> Frontend Development</span><span class="skill-pct">95%</span></div>
+      <div class="skill-bar"><div class="skill-fill" data-width="95"></div></div>
+    </div>
+    <div class="skill-item reveal reveal-delay-1">
+      <div class="skill-header"><span class="skill-name"><i class="fa-solid fa-pen-ruler"></i> UI / UX Design</span><span class="skill-pct">92%</span></div>
+      <div class="skill-bar"><div class="skill-fill" data-width="92"></div></div>
+    </div>
+    <div class="skill-item reveal reveal-delay-2">
+      <div class="skill-header"><span class="skill-name"><i class="fa-solid fa-layer-group"></i> Brand Identity</span><span class="skill-pct">88%</span></div>
+      <div class="skill-bar"><div class="skill-fill" data-width="88"></div></div>
+    </div>
+    <div class="skill-item reveal reveal-delay-3">
+      <div class="skill-header"><span class="skill-name"><i class="fa-solid fa-film"></i> Motion Design</span><span class="skill-pct">80%</span></div>
+      <div class="skill-bar"><div class="skill-fill" data-width="80"></div></div>
+    </div>
+    <div class="skill-item reveal reveal-delay-4">
+      <div class="skill-header"><span class="skill-name"><i class="fa-solid fa-hashtag"></i> Social Media Design</span><span class="skill-pct">90%</span></div>
+      <div class="skill-bar"><div class="skill-fill" data-width="90"></div></div>
+    </div>
+    <div class="skill-item reveal">
+      <div class="skill-header"><span class="skill-name"><i class="fa-solid fa-wand-magic-sparkles"></i> Creative Direction</span><span class="skill-pct">85%</span></div>
+      <div class="skill-bar"><div class="skill-fill" data-width="85"></div></div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section id="about">
+  <div class="about-grid">
+    <div class="about-text reveal">
+      <div class="section-label">About</div>
+      <div class="section-head">The person <span class="gradient-text">behind the work</span></div>
+      <p>I'm Alain Baraka — a creative developer and digital designer focused on crafting premium visual experiences that combine storytelling, motion, branding, and modern web engineering.</p>
+      <p>I love creating interfaces that feel alive, futuristic, and unforgettable while maintaining clean usability and strong business outcomes. Every pixel is intentional.</p>
+      <p>Based in Kigali, building for the world.</p>
+    </div>
+    <div class="about-cards">
+      <div class="about-mini reveal reveal-delay-1">
+        <div class="about-mini-icon"><i class="fa-solid fa-crosshairs"></i></div>
+        <h4>Detail-obsessed</h4>
+        <p>Every spacing decision, font choice, and interaction is deliberate and considered.</p>
+      </div>
+      <div class="about-mini reveal reveal-delay-2">
+        <div class="about-mini-icon"><i class="fa-solid fa-bolt"></i></div>
+        <h4>Fast turnaround</h4>
+        <p>Premium quality without the agency timeline. Most projects delivered in 1–2 weeks.</p>
+      </div>
+      <div class="about-mini reveal reveal-delay-3">
+        <div class="about-mini-icon"><i class="fa-solid fa-earth-africa"></i></div>
+        <h4>Global reach</h4>
+        <p>Worked with clients across 12+ countries across Africa, Europe, and North America.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section id="blog">
+  <div class="section-intro reveal">
+    <div class="section-label">Insights</div>
+    <div class="section-head">Thoughts on <span class="gradient-text">design & development</span></div>
+    <div class="section-sub">Sharing my process, learnings, and behind-the-scenes insights from building digital experiences.</div>
+  </div>
+
+  <div class="blog-grid">
+    <article class="blog-card reveal reveal-delay-1">
+      <div class="blog-image">
+        <div class="blog-image-placeholder">
+          <i class="fa-solid fa-code"></i>
+        </div>
+      </div>
+      <div class="blog-content">
+        <div class="blog-meta">
+          <span class="blog-date">March 15, 2026</span>
+          <span class="blog-category">Development</span>
+        </div>
+        <h3>The Art of Clean Code Architecture</h3>
+        <p>How I structure scalable React applications with maintainable components, efficient state management, and performance optimization techniques.</p>
+        <span class="blog-link" style="opacity:0.4;cursor:default;">Coming soon</span>
+      </div>
+    </article>
+
+    <article class="blog-card reveal reveal-delay-2">
+      <div class="blog-image">
+        <div class="blog-image-placeholder">
+          <i class="fa-solid fa-palette"></i>
+        </div>
+      </div>
+      <div class="blog-content">
+        <div class="blog-meta">
+          <span class="blog-date">February 28, 2026</span>
+          <span class="blog-category">Design</span>
+        </div>
+        <h3>Building Emotional Connections Through UI</h3>
+        <p>Exploring how micro-interactions, thoughtful animations, and human-centered design principles create memorable user experiences.</p>
+        <span class="blog-link" style="opacity:0.4;cursor:default;">Coming soon</span>
+      </div>
+    </article>
+
+    <article class="blog-card reveal reveal-delay-3">
+      <div class="blog-image">
+        <div class="blog-image-placeholder">
+          <i class="fa-solid fa-rocket"></i>
+        </div>
+      </div>
+      <div class="blog-content">
+        <div class="blog-meta">
+          <span class="blog-date">February 10, 2026</span>
+          <span class="blog-category">Case Study</span>
+        </div>
+        <h3>From Concept to Launch: Fashion Rebrand Journey</h3>
+        <p>A deep dive into the complete rebranding process for a luxury fashion brand, from research to implementation and measurable results.</p>
+        <a href="fashion_rebrand.html" class="blog-link">Read more <i class="fa-solid fa-arrow-right"></i></a>
+      </div>
+    </article>
+  </div>
+
+  <div class="blog-cta reveal">
+    <a href="#blog" class="btn btn-outline">View all posts →</a>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section id="contact">
+  <div class="contact-wrap">
+    <div class="reveal"><div class="section-label" style="text-align:center;display:block;margin-bottom:1rem;">Let's connect</div></div>
+    <h2 class="reveal reveal-delay-1">Let's build something <span class="gradient-text">legendary</span></h2>
+    <p class="reveal reveal-delay-2">Available for freelance projects, startup launches, brand identities, and premium web experiences. Let's make it unforgettable.</p>
+
+    <div class="contact-details reveal reveal-delay-3">
+      <div class="contact-card">
+        <div class="contact-card-item"><i class="fa-solid fa-user"></i><span>SHIMIRWA ALAIN Baraka</span></div>
+        <div class="contact-card-item"><i class="fa-solid fa-phone"></i><div><a href="tel:+250785888947">+250 785 888 947</a><span class="contact-note">WhatsApp available</span></div></div>
+        <div class="contact-card-item"><i class="fa-brands fa-instagram"></i><a href="https://instagram.com/alain.brk" target="_blank">@alain.brk</a></div>
+        <div class="contact-card-item"><i class="fa-solid fa-location-dot"></i><span>Kigali, Rwanda</span></div>
+      </div>
+    </div>
+
+    <!-- Contact Form -->
+    <form class="contact-form reveal reveal-delay-3" id="contact-form" action="https://formspree.io/f/xgodnqow" method="POST">
+      <div class="form-row">
+        <div class="form-group">
+          <label for="name">Your name</label>
+          <input type="text" id="name" name="name" placeholder="John Doe" required>
+        </div>
+        <div class="form-group">
+          <label for="email">Email address</label>
+          <input type="email" id="email" name="email" placeholder="john@example.com" required>
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="subject">What's this about?</label>
+        <input type="text" id="subject" name="subject" placeholder="Website redesign, brand identity...">
+      </div>
+      <div class="form-group">
+        <label for="message">Tell me more</label>
+        <textarea id="message" name="message" rows="5" placeholder="Describe your project, budget, timeline..." required></textarea>
+      </div>
+      <button type="submit" class="btn btn-primary form-submit" id="form-submit">
+        <span id="btn-text"><i class="fa-solid fa-paper-plane"></i> Send message</span>
+      </button>
+      <div class="form-success" id="form-success"><i class="fa-solid fa-circle-check"></i> Message sent! I'll get back to you within 24h.</div>
+      <div class="form-error" id="form-error"><i class="fa-solid fa-circle-xmark"></i> Something went wrong. Try emailing me directly.</div>
+    </form>
+
+    <!-- Social Links -->
+    <div class="contact-links reveal">
+      <a href="mailto:alainbarakashimirwa@gmail.com" class="contact-link"><i class="fa-solid fa-envelope"></i> Email me</a>
+      <a href="https://instagram.com/alain.brk" target="_blank" class="contact-link"><i class="fa-brands fa-instagram"></i> Instagram</a>
+      <a href="https://linkedin.com/in/alain-baraka" target="_blank" class="contact-link"><i class="fa-brands fa-linkedin"></i> LinkedIn</a>
+      <a href="https://github.com/QLQIN" target="_blank" class="contact-link"><i class="fa-brands fa-github"></i> GitHub</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p><span class="footer-dot"></span>© 2026 Alain Baraka</p>
+  <p class="footer-right">Crafted with vision, built with precision.</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

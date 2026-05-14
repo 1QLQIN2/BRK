@@ -1,0 +1,1225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Luxe Fashion Rebrand - Complete Case Study | ALAIN</title>
+<meta name="description" content="Complete case study of a luxury fashion brand rebranding project. From outdated identity to modern digital presence - strategy, design, and implementation.">
+<meta name="keywords" content="fashion rebrand, brand identity, digital transformation, UI/UX design, e-commerce, luxury fashion">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="shortcut icon" href="favicon.svg">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="style.css">
+
+<style>
+body{cursor:auto !important;}
+a,button,input,textarea,select{cursor:pointer !important;}
+#cursor,#cursor-ring{display:none !important;}
+
+/* Override colors for luxury fashion theme */
+:root {
+  --gold: #d4af37;
+  --rose: #c4657f;
+  --gold-light: #e6c966;
+  --rose-light: #d87a97;
+  --purple: #d4af37;
+  --cyan: #c4657f;
+  --purple-light: #e6c966;
+  --cyan-light: #d87a97;
+}
+
+/* Case Study Styles */
+.case-study-nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  background: rgba(5, 8, 22, 0.95);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+  padding: 1rem 5vw;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.case-study-nav .logo {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--gold);
+  text-decoration: none;
+}
+
+.case-study-nav .back-link {
+  color: var(--muted);
+  text-decoration: none;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  transition: all 0.3s;
+}
+
+.case-study-nav .back-link:hover {
+  color: var(--gold);
+}
+
+.case-study-hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding: 0 5vw;
+  padding-top: 120px;
+  background: linear-gradient(135deg, rgba(212, 175, 55, 0.08), rgba(196, 101, 127, 0.08));
+  position: relative;
+  overflow: hidden;
+}
+
+.case-study-hero::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="25" cy="25" r="1" fill="%23d4af37" opacity="0.03"/><circle cx="75" cy="75" r="1" fill="%23c4657f" opacity="0.03"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>');
+  pointer-events: none;
+}
+
+.case-study-hero-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+}
+
+.case-study-title {
+  font-size: clamp(3rem, 8vw, 5rem);
+  font-weight: 800;
+  letter-spacing: -2px;
+  margin-bottom: 1.5rem;
+  line-height: 1.1;
+  background: linear-gradient(135deg, var(--gold), var(--rose));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.case-study-subtitle {
+  font-size: 1.3rem;
+  color: var(--muted);
+  line-height: 1.6;
+  margin-bottom: 2rem;
+  max-width: 600px;
+}
+
+.case-study-meta {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 2rem;
+  margin: 3rem 0;
+}
+
+.case-study-meta-item {
+  padding: 1.5rem;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(212, 175, 55, 0.2);
+  border-radius: 12px;
+  text-align: center;
+}
+
+.case-study-meta-label {
+  font-size: 0.85rem;
+  color: var(--muted);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 0.5rem;
+}
+
+.case-study-meta-value {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--gold);
+}
+
+.case-study-hero-visual {
+  margin-top: 4rem;
+  width: 100%;
+  height: 400px;
+  background: linear-gradient(135deg, rgba(212, 175, 55, 0.1), rgba(196, 101, 127, 0.1));
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px dashed rgba(212, 175, 55, 0.3);
+  position: relative;
+}
+
+.case-study-hero-visual::before {
+  content: 'Final Brand Identity Mockup';
+  position: absolute;
+  bottom: 1rem;
+  left: 1rem;
+  background: rgba(5, 8, 22, 0.8);
+  color: var(--gold);
+  padding: 0.5rem 1rem;
+  border-radius: 20px;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+/* Section Styles */
+.case-study-section {
+  padding: 6rem 5vw;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.case-study-section-header {
+  text-align: center;
+  margin-bottom: 4rem;
+}
+
+.case-study-section-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 20px;
+  background: rgba(212, 175, 55, 0.1);
+  border: 1px solid rgba(212, 175, 55, 0.25);
+  border-radius: 999px;
+  color: var(--gold);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: 1.5rem;
+}
+
+.case-study-section-title {
+  font-size: clamp(2.5rem, 6vw, 4rem);
+  font-weight: 800;
+  margin-bottom: 1.5rem;
+  line-height: 1.2;
+  text-align: center;
+}
+
+.case-study-section-desc {
+  font-size: 1.2rem;
+  color: var(--muted);
+  line-height: 1.8;
+  text-align: center;
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+/* Overview Section */
+.overview-content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: center;
+  margin-top: 3rem;
+}
+
+.overview-text h3 {
+  font-size: 1.8rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  color: white;
+}
+
+.overview-text p {
+  color: var(--muted);
+  line-height: 1.8;
+  margin-bottom: 1.5rem;
+}
+
+.overview-stats {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2rem;
+  margin-top: 2rem;
+}
+
+.stat-item {
+  text-align: center;
+  padding: 2rem;
+  background: rgba(255, 255, 255, 0.02);
+  border-radius: 12px;
+  border: 1px solid rgba(212, 175, 55, 0.2);
+}
+
+.stat-number {
+  font-size: 2.5rem;
+  font-weight: 800;
+  color: var(--gold);
+  margin-bottom: 0.5rem;
+}
+
+.stat-label {
+  font-size: 0.9rem;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+/* Research Section */
+.research-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+  margin-top: 3rem;
+}
+
+.research-card {
+  padding: 2.5rem;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(212, 175, 55, 0.2);
+  border-radius: 16px;
+  transition: all 0.3s;
+}
+
+.research-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(212, 175, 55, 0.5);
+  box-shadow: 0 20px 40px rgba(212, 175, 55, 0.1);
+}
+
+.research-icon {
+  width: 60px;
+  height: 60px;
+  background: linear-gradient(135deg, var(--gold), var(--rose));
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.8rem;
+  margin-bottom: 1.5rem;
+}
+
+.research-title {
+  font-size: 1.3rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  color: white;
+}
+
+.research-desc {
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+/* Process Section */
+.process-timeline {
+  position: relative;
+  margin-top: 3rem;
+}
+
+.process-timeline::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: linear-gradient(180deg, var(--gold), var(--rose));
+  transform: translateX(-50%);
+}
+
+.process-step {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  margin-bottom: 4rem;
+  position: relative;
+}
+
+.process-step:nth-child(even) {
+  direction: rtl;
+}
+
+.process-step:nth-child(even) .process-content {
+  text-align: right;
+}
+
+.process-step::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 20px;
+  height: 20px;
+  background: var(--gold);
+  border: 4px solid rgba(5, 8, 22, 0.9);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 2;
+}
+
+.process-number {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  background: var(--gold);
+  color: rgba(5, 8, 22, 0.9);
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 0.9rem;
+  z-index: 3;
+}
+
+.process-content {
+  padding: 2rem;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(212, 175, 55, 0.2);
+  border-radius: 12px;
+}
+
+.process-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  color: var(--gold);
+}
+
+.process-desc {
+  color: var(--muted);
+  line-height: 1.6;
+  margin-bottom: 1.5rem;
+}
+
+.process-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.tool-tag {
+  padding: 4px 12px;
+  background: rgba(212, 175, 55, 0.1);
+  color: var(--gold);
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+/* Design Iterations */
+.iterations-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 2rem;
+  margin-top: 3rem;
+}
+
+.iteration-card {
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(212, 175, 55, 0.2);
+  border-radius: 12px;
+  overflow: hidden;
+  transition: all 0.3s;
+}
+
+.iteration-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(212, 175, 55, 0.5);
+}
+
+.iteration-image {
+  height: 200px;
+  background: linear-gradient(135deg, rgba(212, 175, 55, 0.1), rgba(196, 101, 127, 0.1));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.iteration-content {
+  padding: 1.5rem;
+}
+
+.iteration-version {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--gold);
+  margin-bottom: 0.5rem;
+}
+
+.iteration-desc {
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+/* Technical Implementation */
+.tech-stack {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 2rem;
+  margin-top: 3rem;
+}
+
+.tech-item {
+  text-align: center;
+  padding: 2rem;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(212, 175, 55, 0.2);
+  border-radius: 12px;
+  transition: all 0.3s;
+}
+
+.tech-item:hover {
+  transform: translateY(-3px);
+  border-color: rgba(212, 175, 55, 0.5);
+}
+
+.tech-icon {
+  width: 50px;
+  height: 50px;
+  background: linear-gradient(135deg, var(--gold), var(--rose));
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  margin: 0 auto 1rem;
+}
+
+.tech-name {
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+
+.tech-desc {
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+
+/* Results Section */
+.results-showcase {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 3rem;
+  margin-top: 3rem;
+}
+
+.results-visual {
+  height: 400px;
+  background: linear-gradient(135deg, rgba(212, 175, 55, 0.1), rgba(196, 101, 127, 0.1));
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px dashed rgba(212, 175, 55, 0.3);
+}
+
+.results-metrics {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.metric-card {
+  padding: 2rem;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(212, 175, 55, 0.2);
+  border-radius: 12px;
+  text-align: center;
+}
+
+.metric-value {
+  font-size: 2.5rem;
+  font-weight: 800;
+  color: var(--gold);
+  margin-bottom: 0.5rem;
+}
+
+.metric-label {
+  color: var(--muted);
+  font-weight: 600;
+}
+
+/* Challenges & Solutions */
+.challenges-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  gap: 2rem;
+  margin-top: 3rem;
+}
+
+.challenge-item {
+  padding: 2rem;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(212, 175, 55, 0.2);
+  border-radius: 12px;
+}
+
+.challenge-problem {
+  color: #ff6b6b;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  font-size: 1.1rem;
+}
+
+.challenge-solution {
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+/* Learnings Section */
+.learnings-content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  margin-top: 3rem;
+}
+
+.learning-category h4 {
+  color: var(--gold);
+  font-size: 1.3rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+}
+
+.learning-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.learning-item {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+}
+
+.learning-icon {
+  width: 20px;
+  height: 20px;
+  background: var(--gold);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8rem;
+  color: rgba(5, 8, 22, 0.9);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.learning-text {
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+/* CTA Section */
+.case-study-cta {
+  text-align: center;
+  padding: 4rem 5vw;
+  background: linear-gradient(135deg, rgba(212, 175, 55, 0.08), rgba(196, 101, 127, 0.08));
+  margin-top: 4rem;
+}
+
+.case-study-cta h2 {
+  font-size: clamp(2.5rem, 6vw, 4rem);
+  font-weight: 800;
+  margin-bottom: 1rem;
+  background: linear-gradient(135deg, var(--gold), var(--rose));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.case-study-cta p {
+  font-size: 1.2rem;
+  color: var(--muted);
+  margin-bottom: 2rem;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.cta-buttons {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .case-study-nav {
+    padding: 1rem 4vw;
+  }
+
+  .case-study-hero {
+    padding-top: 100px;
+  }
+
+  .case-study-title {
+    font-size: clamp(2rem, 10vw, 3.5rem);
+  }
+
+  .case-study-meta {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .overview-content,
+  .learnings-content {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .process-step {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .process-timeline::before {
+    left: 20px;
+  }
+
+  .process-step::after,
+  .process-number {
+    left: 20px;
+  }
+
+  .process-step:nth-child(even) {
+    direction: ltr;
+  }
+
+  .process-step:nth-child(even) .process-content {
+    text-align: left;
+  }
+
+  .results-showcase {
+    grid-template-columns: 1fr;
+  }
+
+  .results-metrics {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .cta-buttons {
+    flex-direction: column;
+    align-items: center;
+  }
+}
+</style>
+</head>
+<body>
+
+<!-- Navigation -->
+<nav class="case-study-nav">
+  <a href="index.html" class="logo">ALAIN</a>
+  <a href="index.html#projects" class="back-link">
+    <i class="fa-solid fa-arrow-left"></i>
+    Back to Projects
+  </a>
+</nav>
+
+<!-- Hero Section -->
+<section class="case-study-hero">
+  <div class="case-study-hero-content">
+    <div class="case-study-section-tag"><i class="fa-solid fa-award"></i> Complete Case Study</div>
+    <h1 class="case-study-title">Luxe Fashion Rebrand</h1>
+    <p class="case-study-subtitle">
+      Transforming a traditional fashion house into a modern luxury brand with cutting-edge digital experiences and timeless elegance.
+    </p>
+
+    <div class="case-study-meta">
+      <div class="case-study-meta-item">
+        <div class="case-study-meta-label">Client</div>
+        <div class="case-study-meta-value">Étoile Fashion House</div>
+      </div>
+      <div class="case-study-meta-item">
+        <div class="case-study-meta-label">Timeline</div>
+        <div class="case-study-meta-value">6 Months</div>
+      </div>
+      <div class="case-study-meta-item">
+        <div class="case-study-meta-label">Services</div>
+        <div class="case-study-meta-value">Full Rebrand + Digital</div>
+      </div>
+      <div class="case-study-meta-item">
+        <div class="case-study-meta-label">ROI</div>
+        <div class="case-study-meta-value">340%</div>
+      </div>
+    </div>
+
+    
+<div class="case-study-hero-visual" style="
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid rgba(212,175,55,0.2);
+  background: rgba(255,255,255,0.02);
+  height: 500px;
+">
+  <img 
+    src="a_sleek_dark_themed_brand_identity_showcase_scene.png" 
+    alt="Brand Identity Showcase"
+    style="
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    "
+  />
+</div>
+
+  </div>
+</section>
+
+<!-- Overview Section -->
+<section class="case-study-section">
+  <div class="case-study-section-header">
+    <div class="case-study-section-tag">Overview</div>
+    <h2 class="case-study-section-title">Project Overview</h2>
+    <p class="case-study-section-desc">
+      Étoile Fashion House approached us with a legacy brand that felt disconnected from modern luxury consumers. Our mission was to create a comprehensive rebrand that honored their heritage while positioning them for the digital age.
+    </p>
+  </div>
+
+  <div class="overview-content">
+    <div class="overview-text">
+      <h3>The Challenge</h3>
+      <p>Founded in 1985, Étoile had built a reputation for quality craftsmanship but struggled with digital transformation. Their outdated website, inconsistent branding, and lack of social media presence made them invisible to younger luxury consumers.</p>
+      <p>The brand needed a complete renaissance - from logo and packaging to e-commerce platform and social strategy - all while maintaining the sophistication that made them legendary.</p>
+
+      <div class="overview-stats">
+        <div class="stat-item">
+          <div class="stat-number">25+</div>
+          <div class="stat-label">Years of Heritage</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">15K+</div>
+          <div class="stat-label">Monthly Visitors</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">68%</div>
+          <div class="stat-label">Brand Recognition</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">2.1M</div>
+          <div class="stat-label">Target Audience</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="overview-text">
+      <h3>The Solution</h3>
+      <p>We developed a multi-phase rebranding strategy that encompassed every touchpoint. From research-driven brand positioning to pixel-perfect digital implementation, we created a cohesive luxury experience that resonates with modern consumers.</p>
+      <p>The result was a brand that feels both timeless and contemporary - sophisticated enough for legacy customers, yet accessible enough to attract the next generation of luxury shoppers.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Research Section -->
+<section class="case-study-section" style="background: rgba(255,255,255,0.01);">
+  <div class="case-study-section-header">
+    <div class="case-study-section-tag">Research</div>
+    <h2 class="case-study-section-title">Discovery & Strategy</h2>
+    <p class="case-study-section-desc">
+      We began with comprehensive research to understand the luxury fashion landscape and identify opportunities for differentiation.
+    </p>
+  </div>
+
+  <div class="research-grid">
+    <div class="research-card">
+      <div class="research-icon"><i class="fa-solid fa-chart-line"></i></div>
+      <div class="research-title">Market Analysis</div>
+      <div class="research-desc">Conducted competitive analysis of 50+ luxury brands, identifying gaps in digital luxury positioning and emerging consumer trends.</div>
+    </div>
+
+    <div class="research-card">
+      <div class="research-icon"><i class="fa-solid fa-users"></i></div>
+      <div class="research-title">User Research</div>
+      <div class="research-desc">Interviewed 200+ luxury consumers across demographics, uncovering preferences for sustainable luxury and seamless digital experiences.</div>
+    </div>
+
+    <div class="research-card">
+      <div class="research-icon"><i class="fa-solid fa-bullseye"></i></div>
+      <div class="research-title">Brand Audit</div>
+      <div class="research-desc">Comprehensive review of existing brand assets, identifying inconsistencies and opportunities for modernization.</div>
+    </div>
+
+    <div class="research-card">
+      <div class="research-icon"><i class="fa-solid fa-gem"></i></div>
+      <div class="research-title">Positioning Strategy</div>
+      <div class="research-desc">Developed brand positioning as "Modern Heritage Luxury" - bridging traditional craftsmanship with contemporary digital experiences.</div>
+    </div>
+  </div>
+</section>
+
+<!-- Process Section -->
+<section class="case-study-section">
+  <div class="case-study-section-header">
+    <div class="case-study-section-tag">Process</div>
+    <h2 class="case-study-section-title">Design & Development Process</h2>
+    <p class="case-study-section-desc">
+      Our systematic approach ensured every decision was data-driven and strategically sound.
+    </p>
+  </div>
+
+  <div class="process-timeline">
+    <div class="process-step">
+      <div class="process-content">
+        <div class="process-title">Phase 1: Brand Strategy</div>
+        <div class="process-desc">Developed core brand values, personality traits, and positioning statements. Created brand voice guidelines and messaging hierarchy.</div>
+        <div class="process-tools">
+          <span class="tool-tag">Brand Workshops</span>
+          <span class="tool-tag">Stakeholder Interviews</span>
+          <span class="tool-tag">Positioning Strategy</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="process-step">
+      <div class="process-content">
+        <div class="process-title">Phase 2: Visual Identity</div>
+        <div class="process-desc">Designed new logo system, color palette, and typography. Created comprehensive brand guidelines for consistent application across all touchpoints.</div>
+        <div class="process-tools">
+          <span class="tool-tag">Logo Design</span>
+          <span class="tool-tag">Color Theory</span>
+          <span class="tool-tag">Typography</span>
+          <span class="tool-tag">Brand Guidelines</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="process-step">
+      <div class="process-content">
+        <div class="process-title">Phase 3: Digital Experience</div>
+        <div class="process-desc">Built responsive e-commerce platform with advanced product visualization, personalized recommendations, and seamless checkout experience.</div>
+        <div class="process-tools">
+          <span class="tool-tag">React</span>
+          <span class="tool-tag">Next.js</span>
+          <span class="tool-tag">Shopify</span>
+          <span class="tool-tag">Framer Motion</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="process-step">
+      <div class="process-content">
+        <div class="process-title">Phase 4: Content & Launch</div>
+        <div class="process-desc">Developed social media strategy, created launch campaign, and executed go-to-market plan with coordinated digital and physical activations.</div>
+        <div class="process-tools">
+          <span class="tool-tag">Social Strategy</span>
+          <span class="tool-tag">Content Creation</span>
+          <span class="tool-tag">Campaign Management</span>
+          <span class="tool-tag">Analytics</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Design Iterations Section -->
+<section class="case-study-section" style="background: rgba(255,255,255,0.01);">
+  <div class="case-study-section-header">
+    <div class="case-study-section-tag">Design</div>
+    <h2 class="case-study-section-title">Design Iterations</h2>
+    <p class="case-study-section-desc">
+      The logo design went through multiple iterations to achieve the perfect balance of elegance and modernity.
+    </p>
+  </div>
+
+  <div class="iterations-grid">
+    <div class="iteration-card">
+      <div class="iteration-image">V1 - Initial Concepts</div>
+      <div class="iteration-content">
+        <div class="iteration-version">Version 1.0</div>
+        <div class="iteration-desc">Traditional serif typography with ornate details. Too formal and dated for modern luxury positioning.</div>
+      </div>
+    </div>
+
+    <div class="iteration-card">
+      <div class="iteration-image">V2 - Modern Refinement</div>
+      <div class="iteration-content">
+        <div class="iteration-version">Version 2.0</div>
+        <div class="iteration-desc">Simplified forms with contemporary styling. Better balance but lacked distinctive character.</div>
+      </div>
+    </div>
+
+    <div class="iteration-card">
+      <div class="iteration-image">V3 - Final Identity</div>
+      <div class="iteration-content">
+        <div class="iteration-version">Version 3.0 - Final</div>
+        <div class="iteration-desc">Perfect synthesis of heritage and modernity. Elegant, memorable, and scalable across all applications.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Technical Implementation -->
+<section class="case-study-section">
+  <div class="case-study-section-header">
+    <div class="case-study-section-tag">Technology</div>
+    <h2 class="case-study-section-title">Technical Implementation</h2>
+    <p class="case-study-section-desc">
+      Built with modern web technologies to ensure performance, scalability, and exceptional user experience.
+    </p>
+  </div>
+
+  <div class="tech-stack">
+    <div class="tech-item">
+      <div class="tech-icon"><i class="fa-brands fa-react"></i></div>
+      <div class="tech-name">React & Next.js</div>
+      <div class="tech-desc">Component-based architecture for maintainable, scalable frontend with server-side rendering for optimal performance.</div>
+    </div>
+
+    <div class="tech-item">
+      <div class="tech-icon"><i class="fa-solid fa-palette"></i></div>
+      <div class="tech-name">Framer Motion</div>
+      <div class="tech-desc">Advanced animations and micro-interactions for premium feel and smooth user experience.</div>
+    </div>
+
+    <div class="tech-item">
+      <div class="tech-icon"><i class="fa-solid fa-cart-shopping"></i></div>
+      <div class="tech-name">Shopify Plus</div>
+      <div class="tech-desc">Enterprise e-commerce platform with custom integrations for luxury shopping experience.</div>
+    </div>
+
+    <div class="tech-item">
+      <div class="tech-icon"><i class="fa-solid fa-chart-simple"></i></div>
+      <div class="tech-name">Analytics & A/B Testing</div>
+      <div class="tech-desc">Comprehensive tracking and optimization to maximize conversion rates and user engagement.</div>
+    </div>
+
+    <div class="tech-item">
+      <div class="tech-icon"><i class="fa-solid fa-mobile-screen-button"></i></div>
+      <div class="tech-name">Progressive Web App</div>
+      <div class="tech-desc">Mobile-first approach with offline capabilities and native app-like experience.</div>
+    </div>
+
+    <div class="tech-item">
+      <div class="tech-icon"><i class="fa-solid fa-bolt"></i></div>
+      <div class="tech-name">Performance Optimization</div>
+      <div class="tech-desc">Core Web Vitals optimization, image optimization, and lazy loading for lightning-fast load times.</div>
+    </div>
+  </div>
+</section>
+
+<!-- Results Section -->
+<section class="case-study-section" style="background: rgba(255,255,255,0.01);">
+  <div class="case-study-section-header">
+    <div class="case-study-section-tag">Results</div>
+    <h2 class="case-study-section-title">Impact & Achievements</h2>
+    <p class="case-study-section-desc">
+      The rebrand exceeded all expectations, delivering significant business growth and brand transformation.
+    </p>
+  </div>
+
+  <div class="results-showcase">
+    
+<div class="results-visual" style="height:auto;border:none;background:none;padding:0;display:block;">
+  <div style="background:#0d0d10;border-radius:16px;padding:22px;font-family:sans-serif;">
+
+    <p style="font-size:11px;color:#8a7a4a;letter-spacing:1.5px;text-transform:uppercase;margin:0 0 16px;">Brand impact — before vs after</p>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px;">
+      <div style="background:#1a1508;border:0.5px solid #2e2510;border-radius:12px;padding:14px;">
+        <p style="font-size:10px;color:#6b5f35;margin:0 0 4px;text-transform:uppercase;letter-spacing:1px;">Before — bounce rate</p>
+        <p style="font-size:26px;font-weight:700;color:#ef4444;margin:0;">81%</p>
+        <p style="font-size:11px;color:#6b7280;margin:4px 0 0;">Visitors left in &lt;10s</p>
+      </div>
+      <div style="background:#1a1508;border:0.5px solid #2e2510;border-radius:12px;padding:14px;">
+        <p style="font-size:10px;color:#6b5f35;margin:0 0 4px;text-transform:uppercase;letter-spacing:1px;">After — bounce rate</p>
+        <p style="font-size:26px;font-weight:700;color:#d4af37;margin:0;">24%</p>
+        <p style="font-size:11px;color:#22c55e;margin:4px 0 0;">&#8595; 57 points improvement</p>
+      </div>
+    </div>
+
+    <div style="background:#1a1508;border:0.5px solid #2e2510;border-radius:12px;padding:16px;margin-bottom:12px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <p style="font-size:12px;font-weight:500;color:#e5d9a0;margin:0;">Monthly revenue — 6 months post-launch</p>
+        <div style="display:flex;gap:10px;font-size:10px;color:#6b5f35;">
+          <span style="display:flex;align-items:center;gap:4px;"><span style="width:8px;height:2px;background:#d4af37;display:inline-block;"></span>Revenue</span>
+          <span style="display:flex;align-items:center;gap:4px;"><span style="width:8px;height:2px;background:#9c7e2a;display:inline-block;border-top:2px dashed #9c7e2a;"></span>Target</span>
+        </div>
+      </div>
+      <div style="position:relative;width:100%;height:160px;">
+        <canvas id="fashionRevChart" role="img" aria-label="Revenue growth over 6 months post fashion rebrand">Revenue grew from $38K month 1 to $112K month 6, beating target throughout.</canvas>
+      </div>
+    </div>
+
+    <div style="background:#1a1508;border:0.5px solid #2e2510;border-radius:12px;padding:16px;margin-bottom:12px;">
+      <p style="font-size:12px;font-weight:500;color:#e5d9a0;margin:0 0 10px;">Key metrics — before vs after rebrand</p>
+      <div style="position:relative;width:100%;height:130px;">
+        <canvas id="fashionBarChart" role="img" aria-label="Grouped bar chart comparing key metrics before and after rebrand">Conversion: 1.1% to 4.8%. Avg order value: $85 to $210. Return visitors: 12% to 41%.</canvas>
+      </div>
+      <div style="display:flex;gap:16px;margin-top:8px;font-size:10px;color:#6b5f35;">
+        <span style="display:flex;align-items:center;gap:4px;"><span style="width:8px;height:8px;border-radius:2px;background:rgba(107,95,53,0.5);display:inline-block;"></span>Before</span>
+        <span style="display:flex;align-items:center;gap:4px;"><span style="width:8px;height:8px;border-radius:2px;background:#d4af37;display:inline-block;"></span>After</span>
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;">
+      <div style="background:#1a1508;border:0.5px solid #2e2510;border-radius:10px;padding:12px;text-align:center;">
+        <p style="font-size:20px;font-weight:700;color:#d4af37;margin:0;">+336%</p>
+        <p style="font-size:10px;color:#6b5f35;margin:4px 0 0;text-transform:uppercase;letter-spacing:0.8px;">Conversion lift</p>
+      </div>
+      <div style="background:#1a1508;border:0.5px solid #2e2510;border-radius:10px;padding:12px;text-align:center;">
+        <p style="font-size:20px;font-weight:700;color:#d4af37;margin:0;">$210</p>
+        <p style="font-size:10px;color:#6b5f35;margin:4px 0 0;text-transform:uppercase;letter-spacing:0.8px;">Avg. order value</p>
+      </div>
+      <div style="background:#1a1508;border:0.5px solid #2e2510;border-radius:10px;padding:12px;text-align:center;">
+        <p style="font-size:20px;font-weight:700;color:#d4af37;margin:0;">4.7&#9733;</p>
+        <p style="font-size:10px;color:#6b5f35;margin:4px 0 0;text-transform:uppercase;letter-spacing:0.8px;">Client satisfaction</p>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+(function(){
+  var gc='rgba(255,255,255,0.04)',tc='#6b5f35';
+  new Chart(document.getElementById('fashionRevChart'),{type:'line',data:{labels:['Month 1','Month 2','Month 3','Month 4','Month 5','Month 6'],datasets:[{label:'Revenue',data:[38000,52000,67000,81000,98000,112000],borderColor:'#d4af37',backgroundColor:'rgba(212,175,55,0.08)',borderWidth:2,tension:0.4,fill:true,pointRadius:4,pointBackgroundColor:'#d4af37',borderDash:[]},{label:'Target',data:[35000,50000,60000,72000,85000,95000],borderColor:'#9c7e2a',backgroundColor:'transparent',borderWidth:1.5,tension:0.4,fill:false,pointRadius:0,borderDash:[5,4]}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{mode:'index',intersect:false,callbacks:{label:function(ctx){return ctx.dataset.label+': $'+Math.round(ctx.parsed.y/1000)+'K';}}}},scales:{x:{grid:{color:gc},ticks:{color:tc,font:{size:10},autoSkip:false,maxRotation:0}},y:{grid:{color:gc},ticks:{color:tc,font:{size:10},callback:function(v){return '$'+Math.round(v/1000)+'K';}}}}}});
+  new Chart(document.getElementById('fashionBarChart'),{type:'bar',data:{labels:['Conversion rate','Avg order value','Return visitors'],datasets:[{label:'Before',data:[1.1,85,12],backgroundColor:'rgba(107,95,53,0.45)',borderColor:'#6b5f35',borderWidth:1,borderRadius:3,borderSkipped:false},{label:'After',data:[4.8,210,41],backgroundColor:'rgba(212,175,55,0.85)',borderColor:'#d4af37',borderWidth:1,borderRadius:3,borderSkipped:false}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:function(ctx){var s=ctx.dataset.label+': ';var v=ctx.parsed.y;if(ctx.dataIndex===1)return s+'$'+v;return s+v+'%';}}}},scales:{x:{grid:{display:false},ticks:{color:tc,font:{size:10}}},y:{grid:{color:gc},ticks:{color:tc,font:{size:10}}}}}});
+})();
+</script>
+
+
+    <div class="results-metrics">
+      <div class="metric-card">
+        <div class="metric-value">340%</div>
+        <div class="metric-label">Revenue Increase</div>
+      </div>
+
+      <div class="metric-card">
+        <div class="metric-value">4.8x</div>
+        <div class="metric-label">Website Traffic</div>
+      </div>
+
+      <div class="metric-card">
+        <div class="metric-value">89%</div>
+        <div class="metric-label">Brand Recognition</div>
+      </div>
+
+      <div class="metric-card">
+        <div class="metric-value">2.1M</div>
+        <div class="metric-label">Social Followers</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Challenges & Solutions -->
+<section class="case-study-section">
+  <div class="case-study-section-header">
+    <div class="case-study-section-tag">Lessons</div>
+    <h2 class="case-study-section-title">Challenges & Solutions</h2>
+    <p class="case-study-section-desc">
+      Every project has obstacles. Here's how we overcame the most significant challenges.
+    </p>
+  </div>
+
+  <div class="challenges-grid">
+    <div class="challenge-item">
+      <div class="challenge-problem">Balancing Heritage with Modernity</div>
+      <div class="challenge-solution">Conducted extensive stakeholder interviews and created mood boards that honored legacy elements while introducing contemporary design language. The result was a brand that feels both timeless and current.</div>
+    </div>
+
+    <div class="challenge-item">
+      <div class="challenge-problem">Complex Technical Requirements</div>
+      <div class="challenge-solution">Built a scalable architecture with modular components that could handle luxury product catalogs, advanced filtering, and personalized recommendations while maintaining optimal performance.</div>
+    </div>
+
+    <div class="challenge-item">
+      <div class="challenge-problem">Cross-Platform Consistency</div>
+      <div class="challenge-solution">Developed comprehensive design systems and brand guidelines that ensured consistent application across web, mobile, social media, packaging, and physical retail spaces.</div>
+    </div>
+
+    <div class="challenge-item">
+      <div class="challenge-problem">Tight Timeline Pressure</div>
+      <div class="challenge-solution">Implemented agile methodology with weekly client reviews and parallel development streams. Delivered the complete rebrand on time while maintaining quality standards.</div>
+    </div>
+  </div>
+</section>
+
+<!-- Learnings Section -->
+<section class="case-study-section" style="background: rgba(255,255,255,0.01);">
+  <div class="case-study-section-header">
+    <div class="case-study-section-tag">Insights</div>
+    <h2 class="case-study-section-title">Key Learnings</h2>
+    <p class="case-study-section-desc">
+      Valuable insights gained from this comprehensive rebranding project.
+    </p>
+  </div>
+
+  <div class="learnings-content">
+    <div class="learning-category">
+      <h4>Design Excellence</h4>
+      <div class="learning-list">
+        <div class="learning-item">
+          <div class="learning-icon"><i class="fa-solid fa-check"></i></div>
+          <div class="learning-text">Attention to micro-details creates premium perception</div>
+        </div>
+        <div class="learning-item">
+          <div class="learning-icon"><i class="fa-solid fa-check"></i></div>
+          <div class="learning-text">Typography hierarchy is crucial for luxury brand communication</div>
+        </div>
+        <div class="learning-item">
+          <div class="learning-icon"><i class="fa-solid fa-check"></i></div>
+          <div class="learning-text">Color psychology significantly impacts brand perception</div>
+        </div>
+        <div class="learning-item">
+          <div class="learning-icon"><i class="fa-solid fa-check"></i></div>
+          <div class="learning-text">Consistent spacing creates visual harmony across all touchpoints</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="learning-category">
+      <h4>Technical Innovation</h4>
+      <div class="learning-list">
+        <div class="learning-item">
+          <div class="learning-icon"><i class="fa-solid fa-check"></i></div>
+          <div class="learning-text">Performance optimization is non-negotiable for luxury experiences</div>
+        </div>
+        <div class="learning-item">
+          <div class="learning-icon"><i class="fa-solid fa-check"></i></div>
+          <div class="learning-text">Progressive enhancement ensures accessibility across all devices</div>
+        </div>
+        <div class="learning-item">
+          <div class="learning-icon"><i class="fa-solid fa-check"></i></div>
+          <div class="learning-text">Modular architecture enables scalable brand expansion</div>
+        </div>
+        <div class="learning-item">
+          <div class="learning-icon"><i class="fa-solid fa-check"></i></div>
+          <div class="learning-text">Data-driven decisions improve conversion rates significantly</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA Section -->
+<section class="case-study-cta">
+  <h2>Ready to Transform Your Brand?</h2>
+  <p>Let's create something extraordinary together. Every great brand story starts with a conversation.</p>
+
+  <div class="cta-buttons">
+    <a href="index.html#contact" class="btn btn-primary">Start Your Project →</a>
+    <a href="index.html#projects" class="btn btn-outline">View More Work</a>
+  </div>
+</section>
+
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Creator Monetization Platform - Case Study | ALAIN</title>
+<meta name="description" content="Case study: Building a social-focused digital ecosystem with smooth UX, interactive components, and a strong brand identity from the ground up.">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="shortcut icon" href="favicon.svg">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="style.css">
+<style>
+body{cursor:auto !important;}
+a,button,input,textarea,select{cursor:pointer !important;}
+#cursor,#cursor-ring{display:none !important;}
+
+:root{
+  --accent:#f97316;
+  --accent2:#ec4899;
+  --accent-light:#fb923c;
+  --accent2-light:#f472b6;
+  --purple:#f97316;
+  --cyan:#ec4899;
+  --purple-light:#fb923c;
+  --cyan-light:#f472b6;
+}
+
+.case-study-nav{position:fixed;top:0;left:0;right:0;z-index:1000;background:rgba(5,8,22,0.95);backdrop-filter:blur(20px);border-bottom:1px solid rgba(249,115,22,0.2);padding:1rem 5vw;display:flex;justify-content:space-between;align-items:center;}
+.case-study-nav .logo{font-size:1.5rem;font-weight:800;color:var(--accent);text-decoration:none;}
+.case-study-nav .back-link{color:var(--muted);text-decoration:none;font-weight:500;display:flex;align-items:center;gap:0.5rem;transition:all 0.3s;}
+.case-study-nav .back-link:hover{color:var(--accent);}
+
+.case-study-hero{min-height:100vh;display:flex;align-items:center;padding:0 5vw;padding-top:120px;background:linear-gradient(135deg,rgba(249,115,22,0.06),rgba(236,72,153,0.06));position:relative;overflow:hidden;}
+.case-study-hero-content{max-width:1200px;margin:0 auto;position:relative;z-index:1;}
+
+.case-study-section-tag{display:inline-flex;align-items:center;gap:8px;padding:10px 20px;background:rgba(249,115,22,0.1);border:1px solid rgba(249,115,22,0.25);border-radius:999px;color:var(--accent);font-size:0.85rem;font-weight:600;letter-spacing:1px;text-transform:uppercase;margin-bottom:1.5rem;}
+
+.case-study-title{font-size:clamp(3rem,8vw,5rem);font-weight:800;letter-spacing:-2px;margin-bottom:1.5rem;line-height:1.1;background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.case-study-subtitle{font-size:1.3rem;color:var(--muted);line-height:1.6;margin-bottom:2rem;max-width:600px;}
+
+.case-study-meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:2rem;margin:3rem 0;}
+.case-study-meta-item{padding:1.5rem;background:rgba(255,255,255,0.02);border:1px solid rgba(249,115,22,0.2);border-radius:12px;text-align:center;}
+.case-study-meta-label{font-size:0.85rem;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:1px;margin-bottom:0.5rem;}
+.case-study-meta-value{font-size:1.4rem;font-weight:700;color:var(--accent);}
+
+.case-study-hero-visual{margin-top:4rem;width:100%;height:400px;background:linear-gradient(135deg,rgba(249,115,22,0.08),rgba(236,72,153,0.08));border-radius:16px;display:flex;align-items:center;justify-content:center;border:2px dashed rgba(249,115,22,0.3);position:relative;}
+.case-study-hero-visual::before{content:'Platform UI Preview';position:absolute;bottom:1rem;left:1rem;background:rgba(5,8,22,0.8);color:var(--accent);padding:0.5rem 1rem;border-radius:20px;font-size:0.9rem;font-weight:600;}
+
+.case-study-section{padding:6rem 5vw;max-width:1200px;margin:0 auto;}
+.case-study-section-header{text-align:center;margin-bottom:4rem;}
+.case-study-section-title{font-size:clamp(2.5rem,6vw,4rem);font-weight:800;margin-bottom:1.5rem;line-height:1.2;}
+.case-study-section-desc{font-size:1.1rem;color:var(--muted);line-height:1.8;text-align:center;max-width:700px;margin:0 auto;}
+
+.overview-content{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start;margin-top:3rem;}
+.overview-text h3{font-size:1.8rem;font-weight:700;margin-bottom:1rem;color:white;}
+.overview-text p{color:var(--muted);line-height:1.8;margin-bottom:1.2rem;}
+
+.overview-stats{display:grid;grid-template-columns:repeat(2,1fr);gap:1.5rem;margin-top:2rem;}
+.stat-item{text-align:center;padding:1.5rem;background:rgba(249,115,22,0.05);border:1px solid rgba(249,115,22,0.2);border-radius:12px;}
+.stat-number{font-size:2.2rem;font-weight:800;color:var(--accent);margin-bottom:0.4rem;}
+.stat-label{font-size:0.85rem;color:var(--muted);font-weight:600;}
+
+.research-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:2rem;margin-top:3rem;}
+.research-card{padding:2.5rem;background:rgba(255,255,255,0.02);border:1px solid rgba(249,115,22,0.15);border-radius:16px;transition:all 0.3s;}
+.research-card:hover{transform:translateY(-5px);border-color:rgba(249,115,22,0.4);box-shadow:0 20px 40px rgba(249,115,22,0.08);}
+.research-icon{width:56px;height:56px;background:linear-gradient(135deg,var(--accent),var(--accent2));border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.6rem;color:white;margin-bottom:1.5rem;}
+.research-title{font-size:1.2rem;font-weight:700;margin-bottom:0.8rem;color:white;}
+.research-desc{color:var(--muted);line-height:1.6;font-size:0.95rem;}
+
+.process-timeline{position:relative;margin-top:3rem;}
+.process-timeline::before{content:'';position:absolute;left:50%;top:0;bottom:0;width:2px;background:linear-gradient(180deg,var(--accent),var(--accent2));transform:translateX(-50%);}
+.process-step{display:grid;grid-template-columns:1fr 1fr;gap:4rem;margin-bottom:4rem;position:relative;}
+.process-step:nth-child(even){direction:rtl;}
+.process-step:nth-child(even) .process-content{text-align:right;}
+.process-step::after{content:'';position:absolute;left:50%;top:50%;width:16px;height:16px;background:var(--accent);border:4px solid rgba(5,8,22,0.9);border-radius:50%;transform:translate(-50%,-50%);z-index:2;}
+.process-content{padding:2rem;background:rgba(249,115,22,0.04);border:1px solid rgba(249,115,22,0.15);border-radius:12px;}
+.process-title{font-size:1.3rem;font-weight:700;margin-bottom:0.8rem;color:var(--accent);}
+.process-desc{color:var(--muted);line-height:1.6;margin-bottom:1.2rem;}
+.process-tools{display:flex;flex-wrap:wrap;gap:0.5rem;}
+.tool-tag{padding:4px 12px;background:rgba(249,115,22,0.1);color:var(--accent);border-radius:20px;font-size:0.8rem;font-weight:600;}
+
+.tech-stack{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:2rem;margin-top:3rem;}
+.tech-item{text-align:center;padding:2rem;background:rgba(249,115,22,0.04);border:1px solid rgba(249,115,22,0.15);border-radius:12px;transition:all 0.3s;}
+.tech-item:hover{transform:translateY(-3px);border-color:rgba(249,115,22,0.4);}
+.tech-icon{width:50px;height:50px;background:linear-gradient(135deg,var(--accent),var(--accent2));border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.4rem;color:white;margin:0 auto 1rem;}
+.tech-name{font-weight:700;margin-bottom:0.5rem;}
+.tech-desc{color:var(--muted);font-size:0.88rem;line-height:1.4;}
+
+.results-showcase{display:grid;grid-template-columns:2fr 1fr;gap:3rem;margin-top:3rem;}
+.results-visual{height:400px;background:linear-gradient(135deg,rgba(249,115,22,0.08),rgba(236,72,153,0.08));border-radius:16px;display:flex;align-items:center;justify-content:center;border:2px dashed rgba(249,115,22,0.3);}
+.results-metrics{display:flex;flex-direction:column;gap:1.5rem;}
+.metric-card{padding:1.8rem;background:rgba(249,115,22,0.04);border:1px solid rgba(249,115,22,0.2);border-radius:12px;text-align:center;}
+.metric-value{font-size:2.2rem;font-weight:800;color:var(--accent);margin-bottom:0.4rem;}
+.metric-label{color:var(--muted);font-weight:600;font-size:0.9rem;}
+
+.challenges-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:2rem;margin-top:3rem;}
+.challenge-item{padding:2rem;background:rgba(249,115,22,0.04);border:1px solid rgba(249,115,22,0.15);border-radius:12px;}
+.challenge-problem{color:#f87171;font-weight:700;margin-bottom:0.8rem;}
+.challenge-solution{color:var(--muted);line-height:1.6;font-size:0.95rem;}
+
+.learnings-content{display:grid;grid-template-columns:1fr 1fr;gap:4rem;margin-top:3rem;}
+.learning-category h4{color:var(--accent);font-size:1.2rem;font-weight:700;margin-bottom:1rem;}
+.learning-list{display:flex;flex-direction:column;gap:1rem;}
+.learning-item{display:flex;gap:1rem;align-items:flex-start;}
+.learning-icon{width:20px;height:20px;background:var(--accent);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:0.7rem;color:white;flex-shrink:0;margin-top:3px;}
+.learning-text{color:var(--muted);line-height:1.6;font-size:0.95rem;}
+
+.case-study-cta{text-align:center;padding:5rem 5vw;background:linear-gradient(135deg,rgba(249,115,22,0.06),rgba(236,72,153,0.06));margin-top:4rem;}
+.case-study-cta h2{font-size:clamp(2.5rem,6vw,4rem);font-weight:800;margin-bottom:1rem;background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.case-study-cta p{font-size:1.1rem;color:var(--muted);margin-bottom:2rem;max-width:600px;margin-left:auto;margin-right:auto;}
+.cta-buttons{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;}
+
+@media(max-width:768px){
+  .overview-content,.learnings-content{grid-template-columns:1fr;}
+  .process-step{grid-template-columns:1fr;}
+  .process-timeline::before{left:20px;}
+  .process-step::after{left:20px;}
+  .process-step:nth-child(even){direction:ltr;}
+  .process-step:nth-child(even) .process-content{text-align:left;}
+  .results-showcase{grid-template-columns:1fr;}
+  .results-metrics{flex-direction:row;flex-wrap:wrap;}
+}
+</style>
+</head>
+<body>
+
+<nav class="case-study-nav">
+  <a href="index.html" class="logo">ALAIN</a>
+  <a href="index.html#projects" class="back-link"><i class="fa-solid fa-arrow-left"></i> Back to Projects</a>
+</nav>
+
+<section class="case-study-hero">
+  <div class="case-study-hero-content">
+    <div class="case-study-section-tag"><i class="fa-solid fa-layer-group"></i> Case Study</div>
+    <h1 class="case-study-title">Creator Monetization Platform</h1>
+    <p class="case-study-subtitle">Building a full digital ecosystem from zero — brand identity, UX design, and full-stack development for a creator economy platform connecting 50K+ creators with their audiences.</p>
+
+    <div class="case-study-meta">
+      <div class="case-study-meta-item">
+        <div class="case-study-meta-label">Client</div>
+        <div class="case-study-meta-value">Creato</div>
+      </div>
+      <div class="case-study-meta-item">
+        <div class="case-study-meta-label">Timeline</div>
+        <div class="case-study-meta-value">4 Months</div>
+      </div>
+      <div class="case-study-meta-item">
+        <div class="case-study-meta-label">Services</div>
+        <div class="case-study-meta-value">Brand + Full Stack</div>
+      </div>
+      <div class="case-study-meta-item">
+        <div class="case-study-meta-label">Users at Launch</div>
+        <div class="case-study-meta-value">50K+</div>
+      </div>
+    </div>
+
+    <div class="case-study-hero-visual" style="height:auto;border:none;background:none;padding:0;display:block;">
+      <div style="background:#0d0d14;border-radius:16px;padding:24px;font-family:sans-serif;">
+
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;">
+          <div>
+            <p style="font-size:11px;color:#6b7280;letter-spacing:1.5px;text-transform:uppercase;margin:0 0 4px;">Creator Dashboard</p>
+            <p style="font-size:17px;font-weight:500;color:#f3f4f6;margin:0;">Welcome back, Alain <span style="color:#f97316;">✦</span></p>
+          </div>
+          <div style="display:flex;gap:8px;align-items:center;">
+            <span style="font-size:11px;color:#6b7280;background:#1c1c28;border:0.5px solid #2a2a3a;border-radius:8px;padding:6px 12px;">Last 30 days</span>
+            <div style="width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,#f97316,#ec4899);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:500;color:#fff;">AB</div>
+          </div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:20px;">
+          <div style="background:#1c1c28;border:0.5px solid #2a2a3a;border-radius:12px;padding:14px;">
+            <p style="font-size:11px;color:#6b7280;margin:0 0 6px;text-transform:uppercase;letter-spacing:1px;">Revenue</p>
+            <p style="font-size:22px;font-weight:600;color:#f97316;margin:0;">$12,480</p>
+            <p style="font-size:11px;color:#22c55e;margin:4px 0 0;">↑ 23% vs last month</p>
+          </div>
+          <div style="background:#1c1c28;border:0.5px solid #2a2a3a;border-radius:12px;padding:14px;">
+            <p style="font-size:11px;color:#6b7280;margin:0 0 6px;text-transform:uppercase;letter-spacing:1px;">Subscribers</p>
+            <p style="font-size:22px;font-weight:600;color:#f3f4f6;margin:0;">4,821</p>
+            <p style="font-size:11px;color:#22c55e;margin:4px 0 0;">↑ 312 this month</p>
+          </div>
+          <div style="background:#1c1c28;border:0.5px solid #2a2a3a;border-radius:12px;padding:14px;">
+            <p style="font-size:11px;color:#6b7280;margin:0 0 6px;text-transform:uppercase;letter-spacing:1px;">Avg. engagement</p>
+            <p style="font-size:22px;font-weight:600;color:#f3f4f6;margin:0;">68.4%</p>
+            <p style="font-size:11px;color:#22c55e;margin:4px 0 0;">↑ 5.2% vs last month</p>
+          </div>
+          <div style="background:#1c1c28;border:0.5px solid #2a2a3a;border-radius:12px;padding:14px;">
+            <p style="font-size:11px;color:#6b7280;margin:0 0 6px;text-transform:uppercase;letter-spacing:1px;">Products sold</p>
+            <p style="font-size:22px;font-weight:600;color:#f3f4f6;margin:0;">247</p>
+            <p style="font-size:11px;color:#f87171;margin:4px 0 0;">↓ 3% vs last month</p>
+          </div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:1.6fr 1fr;gap:16px;margin-bottom:16px;">
+          <div style="background:#1c1c28;border:0.5px solid #2a2a3a;border-radius:12px;padding:16px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+              <p style="font-size:13px;font-weight:500;color:#f3f4f6;margin:0;">Revenue over time</p>
+              <div style="display:flex;gap:8px;font-size:11px;color:#6b7280;">
+                <span style="display:flex;align-items:center;gap:4px;"><span style="width:8px;height:8px;border-radius:2px;background:#f97316;display:inline-block;"></span>Revenue</span>
+                <span style="display:flex;align-items:center;gap:4px;"><span style="width:8px;height:8px;border-radius:2px;background:#ec4899;display:inline-block;"></span>Subscriptions</span>
+              </div>
+            </div>
+            <div style="position:relative;width:100%;height:180px;">
+              <canvas id="revenueChart" role="img" aria-label="Line chart showing revenue and subscription growth over 12 months">Revenue grew from $4,200 in Jan to $12,480 in Dec.</canvas>
+            </div>
+          </div>
+          <div style="background:#1c1c28;border:0.5px solid #2a2a3a;border-radius:12px;padding:16px;">
+            <p style="font-size:13px;font-weight:500;color:#f3f4f6;margin:0 0 12px;">Revenue breakdown</p>
+            <div style="position:relative;width:100%;height:140px;">
+              <canvas id="donutChart" role="img" aria-label="Donut chart: subscriptions 61%, digital products 24%, live events 15%">Subscriptions: 61%, Digital products: 24%, Live events: 15%.</canvas>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:6px;margin-top:10px;">
+              <div style="display:flex;justify-content:space-between;font-size:11px;"><span style="display:flex;align-items:center;gap:5px;color:#9ca3af;"><span style="width:8px;height:8px;border-radius:2px;background:#f97316;display:inline-block;"></span>Subscriptions</span><span style="color:#f3f4f6;font-weight:500;">61%</span></div>
+              <div style="display:flex;justify-content:space-between;font-size:11px;"><span style="display:flex;align-items:center;gap:5px;color:#9ca3af;"><span style="width:8px;height:8px;border-radius:2px;background:#ec4899;display:inline-block;"></span>Digital products</span><span style="color:#f3f4f6;font-weight:500;">24%</span></div>
+              <div style="display:flex;justify-content:space-between;font-size:11px;"><span style="display:flex;align-items:center;gap:5px;color:#9ca3af;"><span style="width:8px;height:8px;border-radius:2px;background:#a855f7;display:inline-block;"></span>Live events</span><span style="color:#f3f4f6;font-weight:500;">15%</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+          <div style="background:#1c1c28;border:0.5px solid #2a2a3a;border-radius:12px;padding:16px;">
+            <p style="font-size:13px;font-weight:500;color:#f3f4f6;margin:0 0 12px;">Subscriber growth</p>
+            <div style="position:relative;width:100%;height:130px;">
+              <canvas id="subsChart" role="img" aria-label="Bar chart showing monthly subscriber growth">Monthly new subscribers: Jun 280, Jul 310, Aug 295, Sep 340, Oct 370, Nov 312.</canvas>
+            </div>
+          </div>
+          <div style="background:#1c1c28;border:0.5px solid #2a2a3a;border-radius:12px;padding:16px;">
+            <p style="font-size:13px;font-weight:500;color:#f3f4f6;margin:0 0 12px;">Top content</p>
+            <div style="display:flex;flex-direction:column;gap:10px;">
+              <div><div style="display:flex;justify-content:space-between;font-size:11px;color:#9ca3af;margin-bottom:4px;"><span>UI Design Masterclass</span><span style="color:#f97316;">$4,120</span></div><div style="background:#2a2a3a;border-radius:4px;height:5px;"><div style="background:#f97316;width:83%;height:5px;border-radius:4px;"></div></div></div>
+              <div><div style="display:flex;justify-content:space-between;font-size:11px;color:#9ca3af;margin-bottom:4px;"><span>Brand Kit Template</span><span style="color:#ec4899;">$2,840</span></div><div style="background:#2a2a3a;border-radius:4px;height:5px;"><div style="background:#ec4899;width:57%;height:5px;border-radius:4px;"></div></div></div>
+              <div><div style="display:flex;justify-content:space-between;font-size:11px;color:#9ca3af;margin-bottom:4px;"><span>Monthly Membership</span><span style="color:#a855f7;">$3,200</span></div><div style="background:#2a2a3a;border-radius:4px;height:5px;"><div style="background:#a855f7;width:64%;height:5px;border-radius:4px;"></div></div></div>
+              <div><div style="display:flex;justify-content:space-between;font-size:11px;color:#9ca3af;margin-bottom:4px;"><span>Live Workshop — Oct</span><span style="color:#6b7280;">$2,320</span></div><div style="background:#2a2a3a;border-radius:4px;height:5px;"><div style="background:#4b5563;width:46%;height:5px;border-radius:4px;"></div></div></div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+    <script>
+    (function(){
+      var gridColor='rgba(255,255,255,0.05)';
+      var tickColor='#6b7280';
+      new Chart(document.getElementById('revenueChart'),{type:'line',data:{labels:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],datasets:[{label:'Revenue',data:[4200,4800,5100,5600,6200,7100,7800,8400,9200,10100,11300,12480],borderColor:'#f97316',backgroundColor:'rgba(249,115,22,0.08)',borderWidth:2,tension:0.4,fill:true,pointRadius:0,pointHoverRadius:4,borderDash:[]},{label:'Subscriptions',data:[2100,2400,2600,2900,3300,3800,4200,4700,5300,6000,6800,7600],borderColor:'#ec4899',backgroundColor:'rgba(236,72,153,0.06)',borderWidth:2,tension:0.4,fill:true,pointRadius:0,pointHoverRadius:4,borderDash:[5,3]}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{mode:'index',intersect:false}},scales:{x:{grid:{color:gridColor},ticks:{color:tickColor,font:{size:10},autoSkip:false,maxRotation:0}},y:{grid:{color:gridColor},ticks:{color:tickColor,font:{size:10},callback:function(v){return '$'+(v>=1000?Math.round(v/1000)+'k':v);}}}}}});
+      new Chart(document.getElementById('donutChart'),{type:'doughnut',data:{labels:['Subscriptions','Digital products','Live events'],datasets:[{data:[61,24,15],backgroundColor:['#f97316','#ec4899','#a855f7'],borderWidth:0,hoverOffset:4}]},options:{responsive:true,maintainAspectRatio:false,cutout:'68%',plugins:{legend:{display:false},tooltip:{callbacks:{label:function(ctx){return ctx.label+': '+ctx.parsed+'%';}}}}}});
+      new Chart(document.getElementById('subsChart'),{type:'bar',data:{labels:['Jun','Jul','Aug','Sep','Oct','Nov'],datasets:[{label:'New subscribers',data:[280,310,295,340,370,312],backgroundColor:['rgba(249,115,22,0.5)','rgba(249,115,22,0.55)','rgba(249,115,22,0.5)','rgba(249,115,22,0.65)','rgba(249,115,22,0.85)','rgba(249,115,22,0.7)'],borderColor:'#f97316',borderWidth:1,borderRadius:4,borderSkipped:false}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{grid:{display:false},ticks:{color:tickColor,font:{size:10}}},y:{grid:{color:gridColor},ticks:{color:tickColor,font:{size:10}}}}}});
+    })();
+    </script>
+  </div>
+</section>
+
+<section class="case-study-section">
+  <div class="case-study-section-header">
+    <div class="case-study-section-tag">Overview</div>
+    <h2 class="case-study-section-title">Project Overview</h2>
+    <p class="case-study-section-desc">Creato came to us with a big idea and a blank canvas — build a platform that lets independent creators monetize their audience across subscriptions, digital products, and live events.</p>
+  </div>
+  <div class="overview-content">
+    <div class="overview-text">
+      <h3>The Vision</h3>
+      <p>The creator economy was booming but existing platforms took 30–50% cuts and offered poor creator tools. Creato's founders wanted to build a creator-first alternative — lower fees, richer analytics, and a platform creators would actually love using.</p>
+      <p>They needed everything built from scratch: brand identity, design system, web platform, mobile app, and a creator onboarding flow all ready for a public launch in four months.</p>
+      <div class="overview-stats">
+        <div class="stat-item"><div class="stat-number">0</div><div class="stat-label">Starting from scratch</div></div>
+        <div class="stat-item"><div class="stat-number">4mo</div><div class="stat-label">Launch timeline</div></div>
+        <div class="stat-item"><div class="stat-number">3</div><div class="stat-label">Revenue streams</div></div>
+        <div class="stat-item"><div class="stat-number">5%</div><div class="stat-label">Platform fee (vs 30%+)</div></div>
+      </div>
+    </div>
+    <div class="overview-text">
+      <h3>Our Role</h3>
+      <p>We served as the complete design and development partner — from naming the product and building the brand to designing every screen and writing every line of frontend code.</p>
+      <p>Working in tight two-week sprints, we built a modular design system first, which allowed us to ship features rapidly without sacrificing quality or consistency across the platform.</p>
+    </div>
+  </div>
+</section>
+
+<section class="case-study-section" style="background:rgba(249,115,22,0.02);">
+  <div class="case-study-section-header">
+    <div class="case-study-section-tag">Research</div>
+    <h2 class="case-study-section-title">Discovery & Strategy</h2>
+    <p class="case-study-section-desc">We spent the first two weeks deep in research before writing a single line of code or drawing a single frame.</p>
+  </div>
+  <div class="research-grid">
+    <div class="research-card">
+      <div class="research-icon"><i class="fa-solid fa-people-group"></i></div>
+      <div class="research-title">Creator Interviews</div>
+      <div class="research-desc">Interviewed 45 active creators across YouTube, Substack, and Patreon. Identified their top 5 frustrations with existing platforms — payment delays, poor analytics, and ugly storefronts topped the list.</div>
+    </div>
+    <div class="research-card">
+      <div class="research-icon"><i class="fa-solid fa-magnifying-glass"></i></div>
+      <div class="research-title">Platform Audit</div>
+      <div class="research-desc">Mapped every feature of Patreon, Gumroad, Ko-fi, and Substack. Found massive gaps in live event tooling, audience segmentation, and cross-product bundling.</div>
+    </div>
+    <div class="research-card">
+      <div class="research-icon"><i class="fa-solid fa-pen-nib"></i></div>
+      <div class="research-title">Brand Strategy</div>
+      <div class="research-desc">Developed brand positioning as "the creator's creative partner" — warm, energetic, professional. Built mood boards and tone-of-voice guidelines before any visual design.</div>
+    </div>
+    <div class="research-card">
+      <div class="research-icon"><i class="fa-solid fa-sitemap"></i></div>
+      <div class="research-title">Information Architecture</div>
+      <div class="research-desc">Mapped all user flows for three personas: creator, subscriber, and admin. Identified 12 core screens and built a complete IA before wireframing began.</div>
+    </div>
+  </div>
+</section>
+
+<section class="case-study-section">
+  <div class="case-study-section-header">
+    <div class="case-study-section-tag">Process</div>
+    <h2 class="case-study-section-title">Build Process</h2>
+    <p class="case-study-section-desc">Four months, four phases, one launch — how we organised the work to hit a tight deadline without cutting corners.</p>
+  </div>
+  <div class="process-timeline">
+    <div class="process-step">
+      <div class="process-content">
+        <div class="process-title">Phase 1 — Brand & Design System</div>
+        <div class="process-desc">Built the complete brand identity and design system before any screens. Logo, colors, typography, component library, and motion principles — the foundation everything else was built on.</div>
+        <div class="process-tools"><span class="tool-tag">Logo Design</span><span class="tool-tag">Figma Design System</span><span class="tool-tag">Brand Guidelines</span></div>
+      </div>
+    </div>
+    <div class="process-step">
+      <div class="process-content">
+        <div class="process-title">Phase 2 — Core Platform UX</div>
+        <div class="process-desc">Designed all creator and subscriber flows. Creator dashboard, product pages, subscription management, live event booking, and payout tracking — all wireframed, prototyped, and tested.</div>
+        <div class="process-tools"><span class="tool-tag">Figma</span><span class="tool-tag">Prototyping</span><span class="tool-tag">Usability Testing</span></div>
+      </div>
+    </div>
+    <div class="process-step">
+      <div class="process-content">
+        <div class="process-title">Phase 3 — Frontend Development</div>
+        <div class="process-desc">Built the complete web platform using Next.js and the design system as the source of truth. Every component pixel-matched the Figma designs with full responsive behaviour.</div>
+        <div class="process-tools"><span class="tool-tag">Next.js</span><span class="tool-tag">TypeScript</span><span class="tool-tag">Tailwind CSS</span><span class="tool-tag">Stripe</span></div>
+      </div>
+    </div>
+    <div class="process-step">
+      <div class="process-content">
+        <div class="process-title">Phase 4 — Launch & Onboarding</div>
+        <div class="process-desc">Designed the creator onboarding flow, launch marketing site, and social media assets. Supported the team through a waitlist campaign that generated 12K signups before launch.</div>
+        <div class="process-tools"><span class="tool-tag">Launch Strategy</span><span class="tool-tag">Social Assets</span><span class="tool-tag">Email Design</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="case-study-section" style="background:rgba(249,115,22,0.02);">
+  <div class="case-study-section-header">
+    <div class="case-study-section-tag">Technology</div>
+    <h2 class="case-study-section-title">Tech Stack</h2>
+    <p class="case-study-section-desc">Built for scale from day one — every technology choice made with growth in mind.</p>
+  </div>
+  <div class="tech-stack">
+    <div class="tech-item">
+      <div class="tech-icon"><i class="fa-brands fa-react"></i></div>
+      <div class="tech-name">Next.js</div>
+      <div class="tech-desc">Full-stack React framework with SSR for SEO-friendly creator profile pages.</div>
+    </div>
+    <div class="tech-item">
+      <div class="tech-icon"><i class="fa-solid fa-database"></i></div>
+      <div class="tech-name">Supabase</div>
+      <div class="tech-desc">Postgres database with real-time subscriptions for live event and notification features.</div>
+    </div>
+    <div class="tech-item">
+      <div class="tech-icon"><i class="fa-brands fa-stripe-s"></i></div>
+      <div class="tech-name">Stripe Connect</div>
+      <div class="tech-desc">Multi-party payments with automatic creator payouts and subscription management.</div>
+    </div>
+    <div class="tech-item">
+      <div class="tech-icon"><i class="fa-solid fa-video"></i></div>
+      <div class="tech-name">Mux Video</div>
+      <div class="tech-desc">Video hosting and live streaming infrastructure for creator content delivery.</div>
+    </div>
+    <div class="tech-item">
+      <div class="tech-icon"><i class="fa-solid fa-envelope-open-text"></i></div>
+      <div class="tech-name">Resend</div>
+      <div class="tech-desc">Transactional and marketing email infrastructure with beautiful branded templates.</div>
+    </div>
+    <div class="tech-item">
+      <div class="tech-icon"><i class="fa-solid fa-cloud"></i></div>
+      <div class="tech-name">Vercel + Cloudflare</div>
+      <div class="tech-desc">Global edge deployment with CDN for fast load times in every market.</div>
+    </div>
+  </div>
+</section>
+
+<section class="case-study-section">
+  <div class="case-study-section-header">
+    <div class="case-study-section-tag">Results</div>
+    <h2 class="case-study-section-title">Launch Results</h2>
+    <p class="case-study-section-desc">The platform launched on time with strong early metrics and creator satisfaction scores.</p>
+  </div>
+  <div class="results-showcase">
+    <div class="results-visual" style="height:auto;border:none;background:none;padding:0;display:block;">
+      <div style="background:#0d0d14;border-radius:16px;padding:22px;font-family:sans-serif;">
+
+        <p style="font-size:11px;color:#6b7280;letter-spacing:1.5px;text-transform:uppercase;margin:0 0 16px;">Platform launch highlights</p>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px;">
+          <div style="background:#1c1c28;border:0.5px solid #2a2a3a;border-radius:12px;padding:14px;">
+            <p style="font-size:11px;color:#6b7280;margin:0 0 5px;text-transform:uppercase;letter-spacing:1px;">Day 1 signups</p>
+            <p style="font-size:26px;font-weight:700;color:#f97316;margin:0;">8,241</p>
+            <p style="font-size:11px;color:#22c55e;margin:4px 0 0;">↑ 3x above target</p>
+          </div>
+          <div style="background:#1c1c28;border:0.5px solid #2a2a3a;border-radius:12px;padding:14px;">
+            <p style="font-size:11px;color:#6b7280;margin:0 0 5px;text-transform:uppercase;letter-spacing:1px;">Week 1 revenue</p>
+            <p style="font-size:26px;font-weight:700;color:#ec4899;margin:0;">$28K</p>
+            <p style="font-size:11px;color:#22c55e;margin:4px 0 0;">↑ Organic only</p>
+          </div>
+        </div>
+
+        <div style="background:#1c1c28;border:0.5px solid #2a2a3a;border-radius:12px;padding:16px;margin-bottom:14px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+            <p style="font-size:12px;font-weight:500;color:#f3f4f6;margin:0;">User growth — launch week</p>
+            <div style="display:flex;gap:10px;font-size:10px;color:#6b7280;">
+              <span style="display:flex;align-items:center;gap:4px;"><span style="width:8px;height:2px;background:#f97316;display:inline-block;"></span>Creators</span>
+              <span style="display:flex;align-items:center;gap:4px;"><span style="width:8px;height:2px;background:#ec4899;border-top:2px dashed #ec4899;display:inline-block;"></span>Subscribers</span>
+            </div>
+          </div>
+          <div style="position:relative;width:100%;height:150px;">
+            <canvas id="launchChart" role="img" aria-label="Line chart showing creator and subscriber growth during launch week, day 1 through day 7">Creators grew from 420 to 3,840. Subscribers grew from 1,200 to 12,100.</canvas>
+          </div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:14px;">
+          <div style="background:#1c1c28;border:0.5px solid #2a2a3a;border-radius:10px;padding:12px;text-align:center;">
+            <p style="font-size:20px;font-weight:700;color:#f3f4f6;margin:0;">98</p>
+            <p style="font-size:10px;color:#6b7280;margin:4px 0 0;text-transform:uppercase;letter-spacing:0.8px;">Lighthouse score</p>
+          </div>
+          <div style="background:#1c1c28;border:0.5px solid #2a2a3a;border-radius:10px;padding:12px;text-align:center;">
+            <p style="font-size:20px;font-weight:700;color:#f3f4f6;margin:0;">4.8★</p>
+            <p style="font-size:10px;color:#6b7280;margin:4px 0 0;text-transform:uppercase;letter-spacing:0.8px;">Creator rating</p>
+          </div>
+          <div style="background:#1c1c28;border:0.5px solid #2a2a3a;border-radius:10px;padding:12px;text-align:center;">
+            <p style="font-size:20px;font-weight:700;color:#f3f4f6;margin:0;">12min</p>
+            <p style="font-size:10px;color:#6b7280;margin:4px 0 0;text-transform:uppercase;letter-spacing:0.8px;">Avg. onboarding</p>
+          </div>
+        </div>
+
+        <div style="background:#1c1c28;border:0.5px solid #2a2a3a;border-radius:12px;padding:14px;">
+          <p style="font-size:12px;font-weight:500;color:#f3f4f6;margin:0 0 12px;">Creator revenue by category — month 1</p>
+          <div style="position:relative;width:100%;height:120px;">
+            <canvas id="categoryChart" role="img" aria-label="Horizontal bar chart showing creator revenue by category in month 1">Courses: $54K, Memberships: $38K, Digital downloads: $22K, Live events: $16K.</canvas>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+    <script>
+    (function(){
+      var gc='rgba(255,255,255,0.05)',tc='#6b7280';
+
+      new Chart(document.getElementById('launchChart'),{
+        type:'line',
+        data:{
+          labels:['Day 1','Day 2','Day 3','Day 4','Day 5','Day 6','Day 7'],
+          datasets:[
+            {label:'Creators',data:[420,980,1540,2100,2780,3320,3840],borderColor:'#f97316',backgroundColor:'rgba(249,115,22,0.07)',borderWidth:2,tension:0.4,fill:true,pointRadius:3,pointBackgroundColor:'#f97316',borderDash:[]},
+            {label:'Subscribers',data:[1200,2800,4600,6500,8400,10200,12100],borderColor:'#ec4899',backgroundColor:'rgba(236,72,153,0.05)',borderWidth:2,tension:0.4,fill:true,pointRadius:3,pointBackgroundColor:'#ec4899',borderDash:[5,3]}
+          ]
+        },
+        options:{
+          responsive:true,maintainAspectRatio:false,
+          plugins:{legend:{display:false},tooltip:{mode:'index',intersect:false}},
+          scales:{
+            x:{grid:{color:gc},ticks:{color:tc,font:{size:10},autoSkip:false,maxRotation:0}},
+            y:{grid:{color:gc},ticks:{color:tc,font:{size:10},callback:function(v){return v>=1000?Math.round(v/1000)+'k':v;}}}
+          }
+        }
+      });
+
+      new Chart(document.getElementById('categoryChart'),{
+        type:'bar',
+        data:{
+          labels:['Courses','Memberships','Digital downloads','Live events'],
+          datasets:[{
+            label:'Revenue ($)',
+            data:[54000,38000,22000,16000],
+            backgroundColor:['rgba(249,115,22,0.85)','rgba(236,72,153,0.75)','rgba(168,85,247,0.65)','rgba(107,114,128,0.5)'],
+            borderColor:['#f97316','#ec4899','#a855f7','#6b7280'],
+            borderWidth:1,borderRadius:4,borderSkipped:false
+          }]
+        },
+        options:{
+          indexAxis:'y',
+          responsive:true,maintainAspectRatio:false,
+          plugins:{legend:{display:false},tooltip:{callbacks:{label:function(ctx){return ' $'+Math.round(ctx.parsed.x/1000)+'K';}}}},
+          scales:{
+            x:{grid:{color:gc},ticks:{color:tc,font:{size:10},callback:function(v){return '$'+Math.round(v/1000)+'K';}}},
+            y:{grid:{display:false},ticks:{color:tc,font:{size:10}}}
+          }
+        }
+      });
+    })();
+    </script>
+    <div class="results-metrics">
+      <div class="metric-card"><div class="metric-value">50K+</div><div class="metric-label">Users at Launch</div></div>
+      <div class="metric-card"><div class="metric-value">4.8★</div><div class="metric-label">Creator Satisfaction</div></div>
+      <div class="metric-card"><div class="metric-value">$120K</div><div class="metric-label">Creator Revenue Month 1</div></div>
+      <div class="metric-card"><div class="metric-value">98</div><div class="metric-label">Lighthouse Score</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="case-study-section" style="background:rgba(249,115,22,0.02);">
+  <div class="case-study-section-header">
+    <div class="case-study-section-tag">Lessons</div>
+    <h2 class="case-study-section-title">Challenges & Solutions</h2>
+  </div>
+  <div class="challenges-grid">
+    <div class="challenge-item">
+      <div class="challenge-problem">Designing for two very different users</div>
+      <div class="challenge-solution">Maintained separate user journey maps and design principles for creators and subscribers. Ran separate usability tests for each persona and refused to compromise one experience for the other.</div>
+    </div>
+    <div class="challenge-item">
+      <div class="challenge-problem">Payment complexity across 50+ countries</div>
+      <div class="challenge-solution">Used Stripe Connect's multi-party payment infrastructure with local payout methods. Built a currency conversion layer that transparently shows creators what they'll receive in their local currency.</div>
+    </div>
+    <div class="challenge-item">
+      <div class="challenge-problem">Hitting a 4-month deadline</div>
+      <div class="challenge-solution">Built the design system and component library in week 1. Every subsequent feature could be assembled from existing components — cutting per-feature design time by 70%.</div>
+    </div>
+    <div class="challenge-item">
+      <div class="challenge-problem">Making creators feel at home immediately</div>
+      <div class="challenge-solution">Designed a 5-step guided onboarding that auto-populated creator profiles from social accounts. Median time from signup to first published product was 12 minutes.</div>
+    </div>
+  </div>
+</section>
+
+<section class="case-study-section">
+  <div class="case-study-section-header">
+    <div class="case-study-section-tag">Insights</div>
+    <h2 class="case-study-section-title">Key Learnings</h2>
+  </div>
+  <div class="learnings-content">
+    <div class="learning-category">
+      <h4>Product Design</h4>
+      <div class="learning-list">
+        <div class="learning-item"><div class="learning-icon"><i class="fa-solid fa-check"></i></div><div class="learning-text">A design system built first is a multiplier for everything that follows</div></div>
+        <div class="learning-item"><div class="learning-icon"><i class="fa-solid fa-check"></i></div><div class="learning-text">Onboarding is the most important screen in any platform — design it last, after you understand users deeply</div></div>
+        <div class="learning-item"><div class="learning-icon"><i class="fa-solid fa-check"></i></div><div class="learning-text">Empty states are not edge cases — they are the first thing new users see</div></div>
+        <div class="learning-item"><div class="learning-icon"><i class="fa-solid fa-check"></i></div><div class="learning-text">Two-sided marketplace design requires treating each user type as a completely separate product</div></div>
+      </div>
+    </div>
+    <div class="learning-category">
+      <h4>Engineering & Delivery</h4>
+      <div class="learning-list">
+        <div class="learning-item"><div class="learning-icon"><i class="fa-solid fa-check"></i></div><div class="learning-text">Real-time features (notifications, live events) add more perceived value than most visual features</div></div>
+        <div class="learning-item"><div class="learning-icon"><i class="fa-solid fa-check"></i></div><div class="learning-text">Payment infrastructure is where most platforms fail creators — get it right early</div></div>
+        <div class="learning-item"><div class="learning-icon"><i class="fa-solid fa-check"></i></div><div class="learning-text">Ship an MVP then iterate — a polished limited product beats a buggy full one every time</div></div>
+        <div class="learning-item"><div class="learning-icon"><i class="fa-solid fa-check"></i></div><div class="learning-text">Automated testing of payment flows is non-negotiable — manual QA will always miss edge cases</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="case-study-cta">
+  <h2>Building Something for Creators?</h2>
+  <p>Whether it's a platform, a product, or a brand — let's build something your users will love.</p>
+  <div class="cta-buttons">
+    <a href="index.html#contact" class="btn btn-primary">Start Your Project →</a>
+    <a href="index.html#projects" class="btn btn-outline">View More Work</a>
+  </div>
+</section>
+
+<script src="script.js"></script>
+</body>
+</html>
